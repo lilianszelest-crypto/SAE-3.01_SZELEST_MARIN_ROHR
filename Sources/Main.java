@@ -10,7 +10,7 @@ public class Main {
 
         IntrospectionSAE Test = new IntrospectionSAE();
 
-        Test.analyserPackage("logo");
+        Test.analyserPackage("ReneLaTaupe");
 
     }
 }
