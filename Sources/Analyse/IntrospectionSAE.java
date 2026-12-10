@@ -36,7 +36,7 @@ public class IntrospectionSAE {
         String chemin = nomPackage.replace('.', '/');
 
         //acceder au chemin proprement :
-        File dossier = new File("Sources/" + chemin);
+        File dossier = new File("out", chemin);
 
         //Je récup les fichier du dossier
         File[] fichiers = dossier.listFiles();
@@ -52,8 +52,9 @@ public class IntrospectionSAE {
 
             if (fichier.getName().endsWith(".class")) {
 
-                //je récup le nom de la classe :
+                //je récup le nom de la classe sans l'extension :
                 String nomClasse = fichier.getName();
+                nomClasse = nomClasse.substring(0, nomClasse.length() - ".class".length());
 
                 try {
                     //d'abbord on charge la classe :
