@@ -1,6 +1,7 @@
 package Analyse;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.io.File;
 
 public class IntrospectionSAE {
 
@@ -29,4 +30,64 @@ public class IntrospectionSAE {
 
     }
 
+    public void analyserPackage(String nomPackage){
+
+        //Je change les . par des / pour le chemin
+        String chemin = nomPackage.replace('.', '/');
+
+        //acceder au chemin proprement :
+        File dossier = new File("Sources/" + chemin);
+
+        //Je récup les fichier du dossier
+        File[] fichiers = dossier.listFiles();
+
+        if (fichiers == null) {
+            System.out.println("Ya pas de package ?????!!!!!");
+            return;
+        }
+
+        //si ya un package :
+
+        for (File fichier : fichiers) {
+
+            if (fichier.getName().endsWith(".class")) {
+
+                //je récup le nom de la classe :
+                String nomClasse = fichier.getName();
+
+                try {
+                    //d'abbord on charge la classe :
+                    Class<?> classe = Class.forName(nomPackage + "." + nomClasse);
+
+
+                    //j'utilise la méthode du dessus
+                    analyserClasse(classe);
+
+                } catch (ClassNotFoundException e) {
+                    System.out.println("Classe introuvable zebi : " + nomClasse);
+
+                }
+            }
+        }
+    }
+
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
