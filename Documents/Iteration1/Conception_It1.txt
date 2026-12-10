@@ -1,0 +1,18 @@
+Itération 1 : choix de conception
+
+MVC :
+
+- Modèle (Diagramme) : données et traitements. Le diagramme sera un Sujet : il enregistre des observateurs et les notifie à chaque changement (notifierObservateurs()).
+
+- Vue (VueDiagramme et VueStatut) : Observateurs du modèle. Elles s'enregistrent auprès du Diagramme dans leur constructeur et se redessinent dans actualiser(Sujet).
+
+- Contrôleurs : gère les événements du JavaFX (EventHandler). La vue se met à jour par la notification.
+
+
+Patrons mis en oeuvre :
+
+- Observateur (Modèle - Vue) : Sujet / Observateur, méthode actualiser(Sujet).
+
+- Stratégie (Vue - Contrôleur) : la vue s'occupe la gestion des actions à un contrôleur installé avec setOnAction().
+
+- Fabrique : ClasseFactory crée les ClasseModele (depuis une Class Java).
