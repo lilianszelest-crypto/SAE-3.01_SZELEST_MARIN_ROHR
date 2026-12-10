@@ -14,7 +14,7 @@ public class IntrospectionSAE {
         Field[] attributs = classe.getDeclaredFields();
 
         for (Field attribut : attributs){
-            System.out.println(" - " + attribut.getName() +" : " + attribut.getType());
+            System.out.println(" - " + attribut.getName() +" : " + attribut.getType().getSimpleName());
         }
 
         //Je recup les méthodes
