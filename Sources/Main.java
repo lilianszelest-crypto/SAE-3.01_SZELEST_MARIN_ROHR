@@ -10,7 +10,8 @@ public class Main {
 
         IntrospectionSAE Test = new IntrospectionSAE();
 
-        Test.analyserPackage("ReneLaTaupe");
+        // Test.analyserPackage("ReneLaTaupe");
+        Test.analyserPackage("TestSAE");
 
     }
 }

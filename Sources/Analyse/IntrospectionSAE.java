@@ -1,7 +1,9 @@
 package Analyse;
+import java.io.File;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.io.File;
+import java.net.URISyntaxException;
+import java.net.URL;
 
 public class IntrospectionSAE {
 
@@ -35,8 +37,15 @@ public class IntrospectionSAE {
         //Je change les . par des / pour le chemin
         String chemin = nomPackage.replace('.', '/');
 
-        //acceder au chemin proprement :
-        File dossier = new File("out", chemin);
+        //Récupérer le dossier du package depuis le classpath
+        URL ressource = IntrospectionSAE.class.getClassLoader().getResource(chemin);
+
+        if (ressource == null) {
+            System.out.println("Package introuvable : " + nomPackage);
+            return;
+        }
+
+        File dossier = new File(ressource.getPath());
 
         //Je récup les fichier du dossier
         File[] fichiers = dossier.listFiles();
