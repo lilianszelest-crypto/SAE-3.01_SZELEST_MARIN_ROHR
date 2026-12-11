@@ -12,19 +12,19 @@ public class vueConsole {
 
             System.out.println("Attributs :");
             for(String attribut : classe.getAttributs()){
-                System.out.println(" / " + attribut);
+                System.out.println(" - " + attribut);
             }
 
 
             System.out.println("\n Constructeurs :");
             for(String constructeur : classe.getConstructeurs()){
-                System.out.println(" / " + constructeur);
+                System.out.println(" - " + constructeur);
             }
 
 
             System.out.println("\n Méthodes :");
             for(String methode : classe.getMethodes()){
-                System.out.println(" / " + methode);
+                System.out.println(" - " + methode);
             }
 
         }
