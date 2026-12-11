@@ -1,89 +1,84 @@
 package Analyse;
+
+import modele.ClasseModele;
 import modele.PackageModele;
 
 import java.io.File;
+import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 
 public class IntrospectionSAE {
 
-    public void analyserClasse (Class<?> classe){
-        //je commence par afficher le nom de la classe
-        System.out.println("Classe :" + classe.getSimpleName());
+    public ClasseModele analyserClasse(Class<?> classe) {
 
-        //je récup les attributs
-        System.out.println("\n Attribut(s) :");
+        //adaptation avec des Liste pour la classe modèle
+        List<String> attributs = new ArrayList<>();
 
-        Field[] attributs = classe.getDeclaredFields();
-
-        for (Field attribut : attributs){
-            System.out.println(" - " + attribut.getName() +" : " + attribut.getType().getSimpleName());
+        for (Field attribut : classe.getDeclaredFields()) {
+            attributs.add(attribut.getName() + " : " + attribut.getType().getSimpleName());
         }
 
-        //Je recup les méthodes
-        System.out.println("\n Méthodes :");
+        List<String> constructeurs = new ArrayList<>();
 
-        Method[] methodes = classe.getDeclaredMethods();
-
-        for (Method methode : methodes) {
-            System.out.println(" - " + methode.getName());
+        for (Constructor<?> constructeur : classe.getDeclaredConstructors()) {
+            constructeurs.add(constructeur.toString());
         }
 
+        List<String> methodes = new ArrayList<>();
 
+        for (Method methode : classe.getDeclaredMethods()) {
+            methodes.add(methode.getName());
+        }
+
+        return new ClasseModele(classe.getSimpleName(), attributs, constructeurs, methodes);
     }
 
-    public PackageModele analyserPackage(String nomPackage){
+
+    public PackageModele analyserPackage(String nomPackage) {
 
         //Je change les . par des / pour le chemin
         String chemin = nomPackage.replace('.', '/');
-
-        //Récupérer le dossier du package depuis le classpath
-        URL ressource = IntrospectionSAE.class.getClassLoader().getResource(chemin);
+        //Je recup l'URL
+        URL ressource = getClass().getClassLoader().getResource(chemin);
 
         if (ressource == null) {
-            System.out.println("Package introuvable : " + nomPackage);
-            return null;
+            throw new IllegalArgumentException("Le Package introuvable chef : " + nomPackage);
         }
 
-        File dossier = new File(ressource.getPath());
-
-        //Je récup les fichier du dossier
-        File[] fichiers = dossier.listFiles();
+        File[] fichiers = new File(ressource.getPath()).listFiles();
 
         if (fichiers == null) {
-            System.out.println("Ya pas de package ?????!!!!!");
-            return null;
+            throw new IllegalStateException("Impossible de lire le package chef : " + nomPackage);
         }
 
-        //si ya un package :
+        PackageModele modele = new PackageModele();
 
         for (File fichier : fichiers) {
 
             if (fichier.getName().endsWith(".class")) {
 
-                //je récup le nom de la classe sans l'extension :
-                String nomClasse = fichier.getName();
-                nomClasse = nomClasse.replace(".class", "");
+                String nomClasse = fichier.getName().replace(".class", "");
 
                 try {
-                    //d'abbord on charge la classe :
                     Class<?> classe = Class.forName(nomPackage + "." + nomClasse);
 
-
-                    //j'utilise la méthode du dessus
-                    analyserClasse(classe);
-
+                    modele.ajouterClasse(analyserClasse(classe));
                 } catch (ClassNotFoundException e) {
-                    System.out.println("Classe introuvable zebi : " + nomClasse);
 
+                    throw new IllegalStateException("Classe introuvable : " + nomClasse, e);
                 }
             }
         }
-        return null;
-    }
 
+        return modele;
+    }
 }
+
+
 
 
 
