@@ -1,60 +1,113 @@
 @startuml
-skinparam classAttributeIconSize 0
-
-package "Analyse" {
-  class IntrospectionSAE {
-    + analyserClasse(classe : Class<?>) : void
-    + analyserPackage(nomPackage : String) : void
-  }
-
-  class Personne {
-    - nom : String
-    - age : int
-    + afficher() : void
-    + getNom() : String
-  }
+class ReneLaTaupe.ReneLaTaupe {
+- String nomIm
+- double prix
++ <<Create>> ReneLaTaupe()
++ MyImage getLogo()
++ double combienCaCoute()
 }
 
-package "controleur" {
-  class Controleur {
-    - analyseur : IntrospectionSAE
-    - vue : vueConsole
-    + Controleur()
-    + lancerAnalyse(nomPackage : String) : void
-  }
+
+class ReneLaTaupe.MyImage {
+~ BufferedImage image
+~ Dimension size
++ <<Create>> MyImage(String)
+# void paintComponent(Graphics)
++ void display()
++ void paintOver(String,int,int)
++ void textOver(String,int,int)
 }
 
-package "modele" {
-  class PackageModele {
-    - classes : List<ClasseModele>
-    + ajouterClasse(classe : ClasseModele) : void
-    + getClasses() : List<ClasseModele>
-  }
 
-  class ClasseModele {
-    - nom : String
-    - attributs : List<String>
-    - constructeurs : List<String>
-    - methodes : List<String>
-    + ClasseModele(nom : String, attributs : List<String>, constructeurs : List<String>, methodes : List<String>)
-    + getNom() : String
-    + getAttributs() : List<String>
-    + getConstructeurs() : List<String>
-    + getMethodes() : List<String>
-  }
+class Analyse.Personne {
+- String nom
+- int age
++ void afficher()
++ String getNom()
 }
 
-package "vue" {
-  class vueConsole {
-    + afficher(modele : PackageModele) : void
-  }
+
+abstract class TestSAE.A {
+- String s
+- F f
+- void methodA1()
+- void methodA2(int,Integer)
++ {abstract}void methodB1()
++ boolean vrai()
++ {static} void main(String[])
+}
+
+
+class controleur.Controleur {
+- IntrospectionSAE analyseur
+- vueConsole vue
++ <<Create>> Controleur()
++ void lancerAnalyse(String)
+}
+
+
+interface TestSAE.F {
+}
+class Analyse.IntrospectionSAE {
++ ClasseModele analyserClasse(Class<?>)
++ PackageModele analyserPackage(String)
+}
+
+class vue.vueConsole {
++ void afficher(PackageModele)
+}
+
+interface TestSAE.C {
++ boolean vrai()
 }
 
 class Main {
-  + {static} main(args : String[]) : void
++ {static} void main(String[])
 }
 
-' --- Application ---
+class modele.ClasseModele {
+- String nom
+- List<String> attributs
+- List<String> constructeurs
+- List<String> methodes
++ <<Create>> ClasseModele(String,List<String>,List<String>,List<String>)
++ String getNom()
++ List<String> getAttributs()
++ List<String> getConstructeurs()
++ List<String> getMethodes()
+}
+
+
+class TestSAE.B {
++ A a
++ void methodB1()
+}
+
+
+abstract class TestSAE.E {
+~ List<A> listeDeA
+~ B attrB
+}
+
+interface TestSAE.D {
+}
+class modele.PackageModele {
+- List<ClasseModele> classes
++ void ajouterClasse(ClasseModele)
++ List<ClasseModele> getClasses()
+}
+
+
+
+
+ReneLaTaupe.JPanel <|-- ReneLaTaupe.MyImage
+TestSAE.C <|.. TestSAE.A
+TestSAE.D <|.. TestSAE.A
+TestSAE.E <|-- TestSAE.A
+TestSAE.A <|-- TestSAE.B
+TestSAE.C <|-- TestSAE.D
+TestSAE.F <|-- TestSAE.D
+
 Controleur --> IntrospectionSAE : analyseur
 Controleur --> vueConsole : vue
 Controleur --> PackageModele
