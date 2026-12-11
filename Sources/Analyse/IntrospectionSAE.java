@@ -63,7 +63,7 @@ public class IntrospectionSAE {
 
                 //je récup le nom de la classe sans l'extension :
                 String nomClasse = fichier.getName();
-                nomClasse = nomClasse.substring(0, nomClasse.length() - ".class".length());
+                nomClasse = nomClasse.replace(".class", "");
 
                 try {
                     //d'abbord on charge la classe :
