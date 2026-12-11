@@ -1,8 +1,9 @@
 package Analyse;
+import modele.PackageModele;
+
 import java.io.File;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
-import java.net.URISyntaxException;
 import java.net.URL;
 
 public class IntrospectionSAE {
@@ -32,7 +33,7 @@ public class IntrospectionSAE {
 
     }
 
-    public void analyserPackage(String nomPackage){
+    public PackageModele analyserPackage(String nomPackage){
 
         //Je change les . par des / pour le chemin
         String chemin = nomPackage.replace('.', '/');
@@ -42,7 +43,7 @@ public class IntrospectionSAE {
 
         if (ressource == null) {
             System.out.println("Package introuvable : " + nomPackage);
-            return;
+            return null;
         }
 
         File dossier = new File(ressource.getPath());
@@ -52,7 +53,7 @@ public class IntrospectionSAE {
 
         if (fichiers == null) {
             System.out.println("Ya pas de package ?????!!!!!");
-            return;
+            return null;
         }
 
         //si ya un package :
@@ -79,6 +80,7 @@ public class IntrospectionSAE {
                 }
             }
         }
+        return null;
     }
 
 }
